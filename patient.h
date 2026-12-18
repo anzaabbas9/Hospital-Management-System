@@ -6,6 +6,8 @@
 #include <string>
 using namespace std;
 
+#define TABLE_SIZE 100
+
 struct Patient {
     int id;
     string name;
@@ -16,23 +18,27 @@ struct Patient {
     Patient* next;
 };
 
-extern Patient* head;
-
-// Patient management functions
-void addPatient();
-void displayPatients();
-void searchPatient();
-void updatePatient();
-void deletePatient();
-
-#endif
-#define TABLE_SIZE 100
-
 struct HashNode {
     int key;
     Patient* patient;
     HashNode* next;
 };
 
+extern Patient* head;
 extern HashNode* hashTable[TABLE_SIZE];
+
 int hashFunction(int id);
+Patient* findPatient(int id);
+void insertIntoHashTable(Patient* patient);
+void removeFromHashTable(int id);
+
+void addPatient();
+void displayPatients();
+void searchPatient();
+void updatePatient();
+void deletePatient();
+
+void savePatients();
+void loadPatients();
+
+#endif
