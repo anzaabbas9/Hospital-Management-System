@@ -1,4 +1,6 @@
 #include "appointment.h"
+#include "patient.h"
+#include "doctor.h"
 #include <fstream>
 #include <limits>
 
@@ -15,6 +17,7 @@ int appointmentCount = 0;
 int nextAppointmentId = 1;
 
 // Schedule Appointment
+
 void scheduleAppointment() {
 
     if (appointmentCount >= MAX_APPOINTMENTS) {
@@ -24,27 +27,24 @@ void scheduleAppointment() {
 
     Appointment a;
 
-    a.id = nextAppointmentId++;
-
     cout << "\n===== SCHEDULE APPOINTMENT =====\n";
 
+    a.id = nextAppointmentId;
     cout << "Appointment ID: " << a.id << endl;
 
     cout << "Enter Patient ID: ";
     cin >> a.patientId;
 
-    if (a.patientId <= 0) {
-        cout << "\nInvalid Patient ID!\n";
-        nextAppointmentId--;
+    if (a.patientId <= 0 || findPatient(a.patientId) == nullptr) {
+        cout << "\nPatient does not exist! Register the patient first.\n";
         return;
     }
 
     cout << "Enter Doctor ID: ";
     cin >> a.doctorId;
 
-    if (a.doctorId <= 0) {
-        cout << "\nInvalid Doctor ID!\n";
-        nextAppointmentId--;
+    if (a.doctorId <= 0 || findDoctor(a.doctorId) == -1) {
+        cout << "\nDoctor does not exist! Add the doctor first.\n";
         return;
     }
 
@@ -69,28 +69,24 @@ void scheduleAppointment() {
 
     if (a.priority < 1 || a.priority > 3) {
         cout << "\nInvalid Priority!\n";
-        nextAppointmentId--;
         return;
     }
 
-    // Emergency and urgent appointments
-    // enter the Priority Queue.
     if (a.priority == 1 || a.priority == 2) {
         emergencyQueue.push(a);
-
         cout << "\nAppointment Added to Emergency Priority Queue!\n";
     }
     else {
-        // Normal appointments enter FIFO Queue.
         normalQueue.push(a);
-
         cout << "\nAppointment Added to Normal Queue!\n";
     }
 
     appointmentCount++;
+    nextAppointmentId++;
 
     saveAppointments();
 }
+
 
 // Display Appointments
 void displayAppointments() {
