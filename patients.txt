@@ -1,1 +1,2 @@
 102|anza|34|male|flu|4567890
+101|Ali|19|female|Diabetes|456789

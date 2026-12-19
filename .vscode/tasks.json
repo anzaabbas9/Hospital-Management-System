@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure Hospital GUI",
+      "type": "process",
+      "command": "C:\\msys64\\ucrt64\\bin\\cmake.exe",
+      "args": ["--preset", "ucrt64-ninja"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Hospital GUI",
+      "type": "process",
+      "command": "C:\\msys64\\ucrt64\\bin\\cmake.exe",
+      "args": ["--build", "--preset", "ucrt64-release"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      },
+      "dependsOn": ["Configure Hospital GUI"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}
